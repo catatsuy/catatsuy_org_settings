@@ -18,9 +18,11 @@ SERVER='https://acme-v02.api.letsencrypt.org/directory'
   --domains ech.catatsuy.org \
   --profile shortlived
 
-cat /home/www/lego/rsa/certificates/catatsuy.org.crt \
-    /home/www/lego/rsa/certificates/catatsuy.org.issuer.crt \
-    > /home/www/lego/rsa/certificates/catatsuy.org.fullchain.pem
+cp -p /home/www/lego/rsa/certificates/catatsuy.org.crt \
+      /home/www/lego/rsa/certificates/catatsuy.org.fullchain.pem.tmp
+
+mv /home/www/lego/rsa/certificates/catatsuy.org.fullchain.pem.tmp \
+   /home/www/lego/rsa/certificates/catatsuy.org.fullchain.pem
 
 /usr/local/bin/lego run \
   --accept-tos \
@@ -32,7 +34,8 @@ cat /home/www/lego/rsa/certificates/catatsuy.org.crt \
   --domains matw.co \
   --profile shortlived
 
-cat /home/www/lego/rsa/certificates/matw.co.crt \
-    /home/www/lego/rsa/certificates/matw.co.issuer.crt \
-    > /home/www/lego/rsa/certificates/matw.co.fullchain.pem
+cp -p /home/www/lego/rsa/certificates/matw.co.crt \
+      /home/www/lego/rsa/certificates/matw.co.fullchain.pem.tmp
 
+mv /home/www/lego/rsa/certificates/matw.co.fullchain.pem.tmp \
+   /home/www/lego/rsa/certificates/matw.co.fullchain.pem
